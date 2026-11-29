@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Appointment Texts — JobLock by Keystone Apps</title>
+  <meta name="description" content="How JobLock's appointment-text number works: who sends the texts, how customers agree, and how STOP, START and HELP work." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0f1f3d;
+      --navy-mid:  #1a3260;
+      --tan:       #c9a96e;
+      --off-white: #faf8f5;
+      --white:     #ffffff;
+      --gray:      #6b7280;
+      --gray-light:#e5e7eb;
+      --text:      #1f2937;
+      --muted:     #4b5563;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    body > nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    body > nav .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    body > nav .nav-logo span { color: var(--tan); }
+    body > nav .nav-links { display: flex; gap: 2rem; align-items: center; }
+    body > nav .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    body > nav .nav-links a:hover { color: var(--tan); }
+    body > nav .nav-cta {
+      background: var(--tan) !important;
+      color: var(--navy) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    body > nav .nav-cta:hover { background: #d4a96e !important; }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 64px 1.5rem 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 0%, rgba(201,169,110,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .hero-meta {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 1.5rem 80px;
+    }
+
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-left: 4px solid var(--tan);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      margin: 0; padding-left: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .toc li a {
+      font-size: 0.875rem;
+      color: var(--navy-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc li a:hover { color: var(--tan); }
+
+    .section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 80px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .section p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section h3 {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 1rem 0 0.4rem;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .section ul li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      background: var(--tan);
+      border-radius: 50%;
+      margin-top: 0.55em;
+    }
+    .caps-block {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+
+    /* FIGURES */
+    .figure {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: 10px;
+      padding: 1.25rem 1.25rem 1rem;
+      margin: 1rem 0 1.5rem;
+    }
+    .figure-label {
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--navy-mid); margin-bottom: 0.6rem;
+    }
+    .figure blockquote {
+      font-size: 0.95rem; color: var(--text); line-height: 1.65;
+      border-left: 4px solid var(--tan); padding-left: 1rem;
+    }
+    .figure img { display: block; width: 100%; max-width: 313px; height: auto; margin: 0 auto; border-radius: 8px; border: 1px solid var(--gray-light); }
+    .figure .caption { font-size: 0.85rem; color: var(--muted); margin-top: 0.75rem; }
+    .phone {
+      max-width: 340px; margin: 0 auto; background: #f2f2f7;
+      border-radius: 18px; padding: 1rem;
+    }
+    .phone-from { font-size: 0.75rem; color: var(--gray); text-align: center; margin-bottom: 0.6rem; }
+    .bubble {
+      background: #e5e5ea; color: #111; font-size: 0.95rem; line-height: 1.45;
+      border-radius: 16px 16px 16px 4px; padding: 0.6rem 0.85rem; max-width: 92%;
+    }
+    .section ul li > span { display: block; }
+
+    /* FOOTER */
+    footer {
+      background: #090f1e;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: var(--tan); }
+
+    @media (max-width: 600px) {
+      body > nav { padding: 0 1rem; }
+      body > nav .nav-links { display: none; }
+    }
+      /* footer: wrap links on phones */
+    footer div, footer p { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://keystoneapps.co">Keystone<span>Apps</span></a>
+  <div class="nav-links">
+    <a href="https://getjoblock.com">JobLock</a>
+    <a href="https://keystoneapps.co/pricing">Pricing</a>
+    <a href="https://getjoblock.com/signup" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Texting</span>
+  <h1>JobLock Appointment Texts</h1>
+  <p class="hero-meta">Keystone Apps LLC, doing business as JobLock &nbsp;&middot;&nbsp; Effective: November 15, 2026</p>
+</section>
+
+<div class="content-wrap">
+
+  <div class="section" id="program">
+    <h2>Who sends these texts</h2>
+    <p>Keystone Apps LLC, doing business as JobLock, sends appointment texts from <strong>(888) 895-2958</strong> for the small service businesses that use JobLock. Every text starts with "JobLock for" and the business name. A business uses this number only until its own texting number is registered.</p>
+  </div>
+
+  <div class="section" id="messages">
+    <h2>What we send</h2>
+    <ul>
+      <li><span>A sign-up confirmation, right after you agree</span></li>
+      <li><span>Booking confirmations</span></li>
+      <li><span>Reminders, the day before and 2 hours before</span></li>
+      <li><span>Reschedule notices</span></li>
+      <li><span>"On my way" notices</span></li>
+    </ul>
+    <p>No marketing and no links. Message frequency varies. Message and data rates may apply.</p>
+  </div>
+
+  <div class="section" id="consent">
+    <h2>How you agree</h2>
+    <p>When you book by phone or in person, the business asks if you want appointment texts and reads you JobLock's consent wording. If you say yes, the business records your answer in JobLock, which saves who recorded it and when. JobLock then sends you the sign-up confirmation.</p>
+    <p>Saying no doesn't affect your booking. Agreeing to texts is never required to buy a service.</p>
+
+    <div class="figure">
+      <p class="figure-label">1. The wording the business reads to you</p>
+      <p class="caption" style="margin:0 0 0.6rem">Shown for an example business, Ridgeview Studio.</p>
+      <blockquote>By providing your mobile number, you agree to receive service-related text messages from Ridgeview Studio, sent by Ridgeview Studio or by JobLock for Ridgeview Studio, including appointment confirmations, reminders, scheduling updates, service updates, estimates, invoices, and customer-care follow-ups. Message frequency varies. Message and data rates may apply. Consent is not a condition of purchase. Reply STOP to opt out or HELP for help.</blockquote>
+    </div>
+
+    <div class="figure">
+      <p class="figure-label">2. Where the business records your answer</p>
+      <img src="/texts-consent-dialog.png" alt="JobLock's New Customer form with name, phone, email, address and notes. An unchecked checkbox reads: This customer agreed to receive texts. Below it: Until your texting is approved, texts come from a JobLock number for your business." width="313" height="741" />
+      <p class="caption">JobLock's New Customer form. The box starts unchecked and is optional. The business checks "This customer agreed to receive texts" only after you say yes.</p>
+    </div>
+
+    <div class="figure">
+      <p class="figure-label">3. The first text you get</p>
+      <div class="phone">
+        <p class="phone-from">From (888) 895-2958</p>
+        <div class="bubble">JobLock for Ridgeview Studio: You're signed up for appointment texts. Msg frequency varies. Msg &amp; data rates may apply. Reply HELP for help, STOP to opt out.</div>
+      </div>
+      <p class="caption">Sent right after the business records your consent, before any other text from this number.</p>
+    </div>
+  </div>
+
+  <div class="section" id="stop">
+    <h2>STOP, START and HELP</h2>
+    <ul>
+      <li><span>Reply <strong>STOP</strong> to stop all texts from this number, for every business.</span></li>
+      <li><span>Reply <strong>START</strong> to turn them back on.</span></li>
+      <li><span>Reply <strong>HELP</strong>, or email <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a>, for help.</span></li>
+    </ul>
+    <p>Other replies get one automatic answer, at most once every 12 hours. It gives the business's phone number when JobLock can tell which business texted you. Otherwise it asks you to contact the business directly.</p>
+    <p>Carriers are not liable for delayed or undelivered messages.</p>
+  </div>
+
+  <div class="section" id="privacy">
+    <h2>Privacy</h2>
+    <p>No mobile information will be shared with third parties or affiliates for marketing or promotional purposes. Text messaging opt-in data and consent will not be shared with any third parties. We never sell phone numbers.</p>
+    <p>See our <a href="https://keystoneapps.co/privacy-policy" style="color:var(--navy-mid)">Privacy Policy</a> and <a href="https://keystoneapps.co/terms#texts" style="color:var(--navy-mid)">Terms of Service, Section 5A</a>.</p>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Keystone Apps LLC · JobLock is a product of Keystone Apps LLC.</p>
+  <div>
+    <a href="https://getjoblock.com" target="_blank">JobLock</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/texts">Appointment texts</a>
+    <a href="mailto:support@keystoneapps.co">support@keystoneapps.co</a>
+  </div>
+</footer>
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — JobLock by Keystone Apps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0f1f3d;
+      --navy-mid:  #1a3260;
+      --tan:       #c9a96e;
+      --off-white: #faf8f5;
+      --white:     #ffffff;
+      --gray:      #6b7280;
+      --gray-light:#e5e7eb;
+      --text:      #1f2937;
+      --muted:     #4b5563;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    body > nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    body > nav .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    body > nav .nav-logo span { color: var(--tan); }
+    body > nav .nav-links { display: flex; gap: 2rem; align-items: center; }
+    body > nav .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    body > nav .nav-links a:hover { color: var(--tan); }
+    body > nav .nav-cta {
+      background: var(--tan) !important;
+      color: var(--navy) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    body > nav .nav-cta:hover { background: #d4a96e !important; }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 64px 1.5rem 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 70% 0%, rgba(201,169,110,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .hero-meta {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 1.5rem 80px;
+    }
+
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-left: 4px solid var(--tan);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.5rem;
+      position: relative;
+      z-index: 0;
+      clear: both;
+    }
+    .toc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      margin: 0; padding-left: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .toc li a {
+      font-size: 0.875rem;
+      color: var(--navy-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc li a:hover { color: var(--tan); }
+
+    .section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 80px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .section p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section h3 {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 1rem 0 0.4rem;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .section ul li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      background: var(--tan);
+      border-radius: 50%;
+      margin-top: 0.55em;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #090f1e;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: var(--tan); }
+
+    @media (max-width: 600px) {
+      body > nav { padding: 0 1rem; }
+      body > nav .nav-links { display: none; }
+    }
+      /* footer: wrap links on phones */
+    footer div, footer p { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://keystoneapps.co">Keystone<span>Apps</span></a>
+  <div class="nav-links">
+    <a href="https://getjoblock.com">JobLock</a>
+    <a href="https://keystoneapps.co/pricing">Pricing</a>
+    <a href="https://getjoblock.com/signup" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Legal</span>
+  <h1>Privacy Policy</h1>
+  <p class="hero-meta">Keystone Apps LLC &mdash; JobLock Platform &nbsp;&middot;&nbsp; Effective Date: March 6, 2026</p>
+</section>
+
+<div class="content-wrap">
+
+  <div class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Introduction</a></li>
+      <li><a href="#s2">Information We Collect</a></li>
+      <li><a href="#s3">How We Use Your Information</a></li>
+      <li><a href="#s4">SMS Messaging &amp; TCPA Compliance</a></li>
+      <li><a href="#s5">Data Sharing and Disclosure</a></li>
+      <li><a href="#s6">Data Security</a></li>
+      <li><a href="#s7">Data Retention</a></li>
+      <li><a href="#s8">Your Rights</a></li>
+      <li><a href="#s9">Children's Privacy</a></li>
+      <li><a href="#s10">Changes to This Policy</a></li>
+      <li><a href="#s11">Contact Us</a></li>
+    </ol>
+  </div>
+
+  <div class="section" id="s1">
+    <h2>1. Introduction</h2>
+    <p>Keystone Apps LLC ("Keystone Apps," "we," "us," or "our") operates the JobLock platform, a field service management application for trade contractors. This Privacy Policy explains how we collect, use, disclose, and protect information when you use JobLock.</p>
+    <p>By using JobLock, you agree to the collection and use of information in accordance with this policy. If you do not agree, please do not use the platform.</p>
+  </div>
+
+  <div class="section" id="s2">
+    <h2>2. Information We Collect</h2>
+    <p>We collect the following categories of information:</p>
+    <h3>2.1 Information You Provide</h3>
+    <ul>
+      <li>Account information: name, email address, phone number, business name, trade type</li>
+      <li>Business information: owner phone number, business hours, service preferences</li>
+      <li>Customer data: names, phone numbers, email addresses, and service addresses of your customers that you enter into JobLock</li>
+      <li>Job and scheduling data: service descriptions, dates, times, technician assignments, notes</li>
+      <li>Payment information: processed through Stripe — we do not store card numbers directly</li>
+    </ul>
+    <h3>2.2 Information Collected Automatically</h3>
+    <ul>
+      <li>Usage data: pages visited, features used, actions taken within the app</li>
+      <li>Device information: browser type, operating system, device type</li>
+      <li>Log data: IP addresses, timestamps, error logs</li>
+    </ul>
+    <h3>2.3 Information from Third Parties</h3>
+    <ul>
+      <li>Twilio: call and SMS metadata (phone numbers, delivery status, timestamps) when customers interact with your business through the platform</li>
+      <li>Stripe: payment confirmation data and payout information</li>
+      <li>Google Maps: address data entered for job scheduling and navigation</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s3">
+    <h2>3. How We Use Your Information</h2>
+    <p>We use the information we collect to:</p>
+    <ul>
+      <li>Provide, operate, and maintain the JobLock platform</li>
+      <li>Send automated appointment reminders and notifications to your customers on your behalf</li>
+      <li>Capture and respond to missed calls via automated SMS</li>
+      <li>Process payments and payouts through Stripe Connect</li>
+      <li>Generate estimates, invoices, and follow-up communications</li>
+      <li>Improve and optimize the platform based on usage patterns</li>
+      <li>Send you service-related communications (account updates, billing notices, security alerts)</li>
+      <li>Comply with legal obligations</li>
+    </ul>
+    <p>We do not sell your personal information or your customers' information to third parties. We do not use customer data for our own marketing purposes.</p>
+  </div>
+
+  <div class="section" id="s4">
+    <h2>4. SMS Messaging &amp; TCPA Compliance</h2>
+    <p>JobLock sends SMS messages to your customers on your behalf. By using the SMS features of JobLock, you represent and warrant that:</p>
+    <ul>
+      <li>You have obtained the necessary consent from your customers to receive automated text messages</li>
+      <li>Your customers have an existing business relationship with you or have explicitly opted in to receive messages</li>
+      <li>You will honor all opt-out requests (STOP) immediately</li>
+    </ul>
+    <p>All automated messages sent through JobLock include opt-out instructions ("Reply STOP to opt out"). Opt-outs are processed immediately and no further automated messages are sent to opted-out numbers.</p>
+    <p>Message and data rates may apply to recipients. Message frequency varies based on appointment scheduling and business activity.</p>
+  </div>
+
+  <div class="section" id="s5">
+    <h2>5. Data Sharing and Disclosure</h2>
+    <p><strong>No mobile information (including phone numbers collected for SMS opt-in) will be shared with third parties or affiliates for marketing or promotional purposes. No mobile information will be sold, rented, or disclosed to lead generators under any circumstances.</strong></p>
+    <p>Text messaging originator opt-in data and consent will not be shared with any third parties.</p>
+    <p>We share information only in the following limited circumstances:</p>
+    <ul>
+      <li><strong>Service providers (subcontractors):</strong> Twilio (SMS/voice delivery), Stripe (payments), Supabase (database hosting), Vercel (application hosting), Google (maps and address services). These providers assist in operating the JobLock platform and are contractually obligated to protect your data. Sharing with these subcontractors for support services is permitted.</li>
+      <li><strong>Legal requirements:</strong> if required by law, court order, or governmental authority</li>
+      <li><strong>Business transfers:</strong> in connection with a merger, acquisition, or sale of assets, with advance notice to affected users</li>
+      <li><strong>With your consent:</strong> for any other purpose with your explicit permission</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s6">
+    <h2>6. Data Security</h2>
+    <p>We implement industry-standard security measures to protect your information:</p>
+    <ul>
+      <li>All data is encrypted in transit using TLS/HTTPS</li>
+      <li>Database access is protected by Row Level Security (RLS) policies ensuring strict data isolation between businesses</li>
+      <li>Authentication is handled through Supabase with secure session management</li>
+      <li>We regularly review and update our security practices</li>
+    </ul>
+    <p>No method of transmission over the Internet is 100% secure. While we strive to use commercially acceptable means to protect your information, we cannot guarantee absolute security.</p>
+  </div>
+
+  <div class="section" id="s7">
+    <h2>7. Data Retention</h2>
+    <ul>
+      <li>Account data is retained for the duration of your subscription plus 90 days after cancellation</li>
+      <li>Customer data you enter is retained until you delete it or close your account</li>
+      <li>SMS and call logs are retained for 24 months for compliance and dispute resolution purposes</li>
+      <li>Payment records are retained as required by applicable law (typically 7 years)</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s8">
+    <h2>8. Your Rights</h2>
+    <p>Depending on your location, you may have the following rights:</p>
+    <ul>
+      <li><strong>Access:</strong> request a copy of the personal data we hold about you</li>
+      <li><strong>Correction:</strong> request correction of inaccurate data</li>
+      <li><strong>Deletion:</strong> request deletion of your personal data (subject to legal retention requirements)</li>
+      <li><strong>Portability:</strong> request your data in a machine-readable format</li>
+      <li><strong>Opt-out:</strong> opt out of non-essential communications at any time</li>
+    </ul>
+    <p>To exercise these rights, contact us at <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a>.</p>
+  </div>
+
+  <div class="section" id="s9">
+    <h2>9. Children's Privacy</h2>
+    <p>JobLock is not intended for use by individuals under the age of 18. We do not knowingly collect personal information from children. If we become aware that a child has provided us with personal information, we will delete it immediately.</p>
+  </div>
+
+  <div class="section" id="s10">
+    <h2>10. Changes to This Policy</h2>
+    <p>We may update this Privacy Policy from time to time. We will notify you of material changes by email or by posting a notice in the JobLock application at least 30 days before the changes take effect. Continued use of the platform after changes become effective constitutes acceptance of the updated policy.</p>
+  </div>
+
+  <div class="section" id="s11">
+    <h2>11. Contact Us</h2>
+    <p>If you have questions about this Privacy Policy, please contact us:</p>
+    <ul>
+      <li>Email: <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a></li>
+      <li>Website: <a href="https://keystoneapps.co" style="color:var(--navy-mid)">keystoneapps.co</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Keystone Apps LLC · JobLock is a product of Keystone Apps LLC.</p>
+  <div>
+    <a href="https://getjoblock.com" target="_blank">JobLock</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/texts">Appointment texts</a>
+    <a href="mailto:support@keystoneapps.co">support@keystoneapps.co</a>
+  </div>
+</footer>
+</body>
+</html><

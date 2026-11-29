@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Terms of Service — JobLock by Keystone Apps</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:      #0f1f3d;
+      --navy-mid:  #1a3260;
+      --tan:       #c9a96e;
+      --off-white: #faf8f5;
+      --white:     #ffffff;
+      --gray:      #6b7280;
+      --gray-light:#e5e7eb;
+      --text:      #1f2937;
+      --muted:     #4b5563;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.7;
+    }
+
+    /* NAV */
+    body > nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    body > nav .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--white);
+      text-decoration: none;
+    }
+    body > nav .nav-logo span { color: var(--tan); }
+    body > nav .nav-links { display: flex; gap: 2rem; align-items: center; }
+    body > nav .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    body > nav .nav-links a:hover { color: var(--tan); }
+    body > nav .nav-cta {
+      background: var(--tan) !important;
+      color: var(--navy) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+    }
+    body > nav .nav-cta:hover { background: #d4a96e !important; }
+
+    /* HERO */
+    .hero {
+      background: var(--navy);
+      padding: 64px 1.5rem 72px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 30% 0%, rgba(201,169,110,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 0.85rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      color: var(--white);
+      margin-bottom: 0.6rem;
+    }
+    .hero-meta {
+      font-size: 0.875rem;
+      color: rgba(255,255,255,0.5);
+    }
+
+    /* CONTENT */
+    .content-wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 56px 1.5rem 80px;
+    }
+
+    .toc {
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-left: 4px solid var(--tan);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+    .toc h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      color: var(--navy);
+      margin-bottom: 0.75rem;
+    }
+    .toc ol {
+      margin: 0; padding-left: 1.25rem;
+      display: flex; flex-direction: column; gap: 0.3rem;
+    }
+    .toc li a {
+      font-size: 0.875rem;
+      color: var(--navy-mid);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    .toc li a:hover { color: var(--tan); }
+
+    .section {
+      margin-bottom: 2.5rem;
+      scroll-margin-top: 80px;
+    }
+    .section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      margin-bottom: 0.85rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--gray-light);
+    }
+    .section p {
+      font-size: 0.925rem;
+      color: var(--muted);
+      margin-bottom: 0.85rem;
+    }
+    .section p:last-child { margin-bottom: 0; }
+    .section h3 {
+      font-size: 0.925rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 1rem 0 0.4rem;
+    }
+    .section ul {
+      list-style: none;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+    .section ul li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .section ul li::before {
+      content: '';
+      flex-shrink: 0;
+      width: 6px; height: 6px;
+      background: var(--tan);
+      border-radius: 50%;
+      margin-top: 0.55em;
+    }
+    .caps-block {
+      font-size: 0.85rem;
+      color: var(--muted);
+      background: var(--white);
+      border: 1px solid var(--gray-light);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      line-height: 1.65;
+      margin-bottom: 0.85rem;
+    }
+
+    /* FOOTER */
+    footer {
+      background: #090f1e;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: var(--tan); }
+
+    @media (max-width: 600px) {
+      body > nav { padding: 0 1rem; }
+      body > nav .nav-links { display: none; }
+    }
+      /* footer: wrap links on phones */
+    footer div, footer p { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; }
+      /* long links inside bullets wrap on phones (was 29px too wide at 390) */
+    .section ul li a { min-width: 0; overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="https://keystoneapps.co">Keystone<span>Apps</span></a>
+  <div class="nav-links">
+    <a href="https://getjoblock.com">JobLock</a>
+    <a href="https://keystoneapps.co/pricing">Pricing</a>
+    <a href="https://getjoblock.com/signup" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <span class="hero-eyebrow">Legal</span>
+  <h1>Terms of Service</h1>
+  <p class="hero-meta">Keystone Apps LLC &mdash; JobLock Platform &nbsp;&middot;&nbsp; Effective Date: March 6, 2026 &nbsp;&middot;&nbsp; Section 5A added November 15, 2026</p>
+</section>
+
+<div class="content-wrap">
+
+  <div class="toc" aria-label="Table of contents">
+    <h2>Contents</h2>
+    <ol>
+      <li><a href="#s1">Acceptance of Terms</a></li>
+      <li><a href="#s2">Description of Service</a></li>
+      <li><a href="#s3">Account Registration</a></li>
+      <li><a href="#s4">Subscription and Payment</a></li>
+      <li><a href="#s5">SMS Messaging — Your Responsibilities</a></li>
+      <li style="list-style-type:'5A. '"><a href="#texts">Texts from JobLock's Appointment-Text Number</a></li>
+      <li value="6"><a href="#s6">Acceptable Use</a></li>
+      <li><a href="#s7">Data and Privacy</a></li>
+      <li><a href="#s8">Third-Party Services</a></li>
+      <li><a href="#s9">Intellectual Property</a></li>
+      <li><a href="#s10">Disclaimer of Warranties</a></li>
+      <li><a href="#s11">Limitation of Liability</a></li>
+      <li><a href="#s12">Indemnification</a></li>
+      <li><a href="#s13">Termination</a></li>
+      <li><a href="#s14">Governing Law and Disputes</a></li>
+      <li><a href="#s15">Changes to Terms</a></li>
+      <li><a href="#s16">Contact</a></li>
+    </ol>
+  </div>
+
+  <div class="section" id="s1">
+    <h2>1. Acceptance of Terms</h2>
+    <p>These Terms of Service ("Terms") constitute a legally binding agreement between you ("Subscriber" or "you") and Keystone Apps LLC ("Keystone Apps," "we," or "us") governing your use of the JobLock platform and related services (the "Service").</p>
+    <p>By creating an account or using the Service, you agree to be bound by these Terms. If you do not agree, do not use the Service.</p>
+  </div>
+
+  <div class="section" id="s2">
+    <h2>2. Description of Service</h2>
+    <p>JobLock is a field service management platform for trade contractors (HVAC, plumbing, electrical, and related trades) that provides:</p>
+    <ul>
+      <li>Automated SMS appointment reminders and confirmations</li>
+      <li>Missed call capture and auto-response via SMS</li>
+      <li>Job scheduling and calendar management</li>
+      <li>Customer relationship management (CRM)</li>
+      <li>Estimate creation, delivery, and follow-up</li>
+      <li>Invoice creation and Stripe-powered payment processing</li>
+      <li>Team management and technician dispatch</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s3">
+    <h2>3. Account Registration</h2>
+    <p>To use JobLock, you must create an account and provide accurate, complete information. You are responsible for:</p>
+    <ul>
+      <li>Maintaining the confidentiality of your account credentials</li>
+      <li>All activity that occurs under your account</li>
+      <li>Notifying us immediately of any unauthorized use at <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a></li>
+    </ul>
+    <p>You must be at least 18 years old and have the legal authority to enter into these Terms on behalf of your business.</p>
+  </div>
+
+  <div class="section" id="s4">
+    <h2>4. Subscription and Payment</h2>
+    <h3>4.1 Trial Period</h3>
+    <p>New accounts receive a 14-day free trial. No credit card is required to start a trial. At the end of the trial, continued use requires a paid subscription.</p>
+    <h3>4.2 Subscription Plans</h3>
+    <p>JobLock offers subscription plans as described at <a href="https://keystoneapps.co/pricing" style="color:var(--navy-mid)">keystoneapps.co/pricing</a>. Prices are in USD and subject to change with 30 days notice.</p>
+    <h3>4.3 Billing</h3>
+    <ul>
+      <li>Subscriptions are billed monthly in advance</li>
+      <li>Payment is processed through Stripe</li>
+      <li>If payment fails, you will have a 7-day grace period to update your payment method before service is suspended</li>
+    </ul>
+    <h3>4.4 Refunds</h3>
+    <p>We do not offer refunds for partial months of service. If you cancel, you retain access through the end of your current billing period.</p>
+  </div>
+
+  <div class="section" id="s5">
+    <h2>5. SMS Messaging — Your Responsibilities</h2>
+    <p>JobLock is the program name under which automated SMS messages are sent to your customers on your behalf via the JobLock platform (operated by Keystone Apps LLC). You are solely responsible for:</p>
+    <ul>
+      <li>Ensuring you have proper consent from all recipients before sending automated messages</li>
+      <li>Compliance with the Telephone Consumer Protection Act (TCPA) and all applicable federal, state, and local laws governing commercial text messaging</li>
+      <li>Honoring opt-out requests immediately upon receipt</li>
+      <li>The content of any messages you send through the platform</li>
+      <li>Not using the platform to send spam, unsolicited messages, or messages to individuals who have not consented</li>
+    </ul>
+    <p>Keystone Apps reserves the right to suspend or terminate accounts that violate messaging laws or our acceptable use policy. You agree to indemnify Keystone Apps against any claims arising from your use of the SMS features.</p>
+    <p>The following standard responses are supported for all SMS messages sent through JobLock:</p>
+    <ul>
+      <li>For help: customers may reply <strong>HELP</strong> to receive support contact information: <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a></li>
+      <li>For opt-out: customers may reply <strong>STOP</strong> to cancel all further automated messages. No further messages will be sent to any number that has replied <strong>STOP</strong>.</li>
+    </ul>
+    <p>Message and data rates may apply. Message frequency varies based on appointment scheduling and business activity.</p>
+    <p>For information on how customer data is collected and used in connection with SMS messaging, please review our <a href="https://keystoneapps.co/privacy-policy" style="color:var(--navy-mid)">Privacy Policy</a>.</p>
+  </div>
+
+  <div class="section" id="texts">
+    <h2>5A. Texts from JobLock's Appointment-Text Number</h2>
+    <p>This section covers texts JobLock sends from its own toll-free number for businesses whose texting registration is still pending. Section 5 still applies to texts sent from your own business number. For texts from JobLock's number:</p>
+    <ul>
+      <li><span><strong>JobLock writes every message.</strong> Fixed templates (sign-up confirmation, booking confirmations, reminders, reschedule notices, "on my way" notices). You can't change the wording, and no marketing is sent.</span></li>
+      <li><span><strong>JobLock manages consent.</strong> JobLock provides the consent wording you read to your customer, records each answer with who recorded it and when, and sends each customer a sign-up confirmation as their first text.</span></li>
+      <li><span><strong>JobLock handles opt-outs and help.</strong> STOP, START and HELP to this number are handled by JobLock. A STOP stops all texts from this number for every business, and a START turns them back on.</span></li>
+      <li><span><strong>Your part:</strong> read JobLock's consent wording to the customer and record their answer accurately. Never record consent a customer didn't give.</span></li>
+    </ul>
+    <p>Details: <a href="https://keystoneapps.co/texts" style="color:var(--navy-mid)">keystoneapps.co/texts</a>. Support: <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a>.</p>
+  </div>
+
+  <div class="section" id="s6">
+    <h2>6. Acceptable Use</h2>
+    <p>You agree not to use JobLock to:</p>
+    <ul>
+      <li>Violate any applicable law or regulation</li>
+      <li>Send spam or unsolicited commercial messages</li>
+      <li>Harass, threaten, or harm any person</li>
+      <li>Infringe on intellectual property rights</li>
+      <li>Attempt to gain unauthorized access to the platform or other accounts</li>
+      <li>Reverse engineer, decompile, or attempt to extract the source code of the Service</li>
+      <li>Use the Service for any purpose other than legitimate business operations</li>
+    </ul>
+  </div>
+
+  <div class="section" id="s7">
+    <h2>7. Data and Privacy</h2>
+    <p>Your use of JobLock is also governed by our <a href="https://keystoneapps.co/privacy-policy" style="color:var(--navy-mid)">Privacy Policy</a>, which is incorporated into these Terms by reference.</p>
+    <p>You retain ownership of all customer data you enter into JobLock. By using the Service, you grant Keystone Apps a limited license to store and process this data solely for the purpose of providing the Service to you.</p>
+  </div>
+
+  <div class="section" id="s8">
+    <h2>8. Third-Party Services</h2>
+    <p>JobLock integrates with third-party services including Twilio (SMS/voice), Stripe (payments), Google Maps, and Supabase (database). Your use of these integrations is subject to the respective third-party terms of service. Keystone Apps is not responsible for the actions or omissions of third-party service providers.</p>
+  </div>
+
+  <div class="section" id="s9">
+    <h2>9. Intellectual Property</h2>
+    <p>The JobLock platform, including its software, design, trademarks, and content, is owned by Keystone Apps LLC and protected by intellectual property laws. These Terms do not grant you any rights to our intellectual property except the limited right to use the Service as described herein.</p>
+  </div>
+
+  <div class="section" id="s10">
+    <h2>10. Disclaimer of Warranties</h2>
+    <div class="caps-block">THE SERVICE IS PROVIDED "AS IS" AND "AS AVAILABLE" WITHOUT WARRANTIES OF ANY KIND, EITHER EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT. KEYSTONE APPS DOES NOT WARRANT THAT THE SERVICE WILL BE UNINTERRUPTED, ERROR-FREE, OR THAT DEFECTS WILL BE CORRECTED.</div>
+  </div>
+
+  <div class="section" id="s11">
+    <h2>11. Limitation of Liability</h2>
+    <div class="caps-block">TO THE MAXIMUM EXTENT PERMITTED BY LAW, KEYSTONE APPS SHALL NOT BE LIABLE FOR ANY INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR PUNITIVE DAMAGES, OR ANY LOSS OF PROFITS OR REVENUES, WHETHER INCURRED DIRECTLY OR INDIRECTLY, OR ANY LOSS OF DATA, USE, GOODWILL, OR OTHER INTANGIBLE LOSSES, RESULTING FROM YOUR USE OF THE SERVICE.</div>
+    <div class="caps-block">OUR TOTAL LIABILITY FOR ANY CLAIMS ARISING FROM THESE TERMS OR YOUR USE OF THE SERVICE SHALL NOT EXCEED THE AMOUNT YOU PAID US IN THE 12 MONTHS PRECEDING THE CLAIM.</div>
+  </div>
+
+  <div class="section" id="s12">
+    <h2>12. Indemnification</h2>
+    <p>You agree to indemnify, defend, and hold harmless Keystone Apps LLC and its officers, directors, employees, and agents from any claims, damages, losses, liabilities, and expenses (including attorneys' fees) arising from: (a) your use of the Service; (b) your violation of these Terms; (c) your violation of any law or third-party rights; or (d) your use of the SMS messaging features in violation of applicable law.</p>
+  </div>
+
+  <div class="section" id="s13">
+    <h2>13. Termination</h2>
+    <p>Either party may terminate these Terms at any time. You may cancel your subscription through your account settings. We may suspend or terminate your access immediately if you violate these Terms or engage in behavior that harms the platform or other users.</p>
+    <p>Upon termination, your right to use the Service ceases immediately. You may export your data within 30 days of termination, after which we may delete it.</p>
+  </div>
+
+  <div class="section" id="s14">
+    <h2>14. Governing Law and Disputes</h2>
+    <p>These Terms are governed by the laws of the State of Ohio, without regard to conflict of law principles. Any disputes arising from these Terms shall be resolved through binding arbitration in accordance with the American Arbitration Association rules, except that either party may seek injunctive relief in a court of competent jurisdiction.</p>
+  </div>
+
+  <div class="section" id="s15">
+    <h2>15. Changes to Terms</h2>
+    <p>We may update these Terms from time to time. We will notify you of material changes by email or in-app notification at least 30 days before they take effect. Continued use of the Service after changes take effect constitutes acceptance of the updated Terms.</p>
+  </div>
+
+  <div class="section" id="s16">
+    <h2>16. Contact</h2>
+    <p>For questions about these Terms, contact us at:</p>
+    <ul>
+      <li>Email: <a href="mailto:support@keystoneapps.co" style="color:var(--navy-mid)">support@keystoneapps.co</a></li>
+      <li>Website: <a href="https://keystoneapps.co" style="color:var(--navy-mid)">keystoneapps.co</a></li>
+    </ul>
+  </div>
+
+</div>
+
+<footer>
+  <p>© 2026 Keystone Apps LLC · JobLock is a product of Keystone Apps LLC.</p>
+  <div>
+    <a href="https://getjoblock.com" target="_blank">JobLock</a>
+    <a href="/privacy-policy">Privacy Policy</a>
+    <a href="/terms">Terms of Service</a>
+    <a href="/texts">Appointment texts</a>
+    <a href="mailto:support@keystoneapps.co">support@keystoneapps.co</a>
+  </div>
+</footer>
+</body>
+</html>

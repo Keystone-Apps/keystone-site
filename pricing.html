@@ -1,0 +1,683 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing — JobLock</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:     #0f1f3d;
+      --navy-mid: #1a3260;
+      --tan:      #c9a96e;
+      --tan-light:#f5ede0;
+      --white:    #ffffff;
+      --off-white:#faf8f5;
+      --gray:     #6b7280;
+      --gray-light:#e5e7eb;
+      --green:    #16a34a;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--off-white);
+      color: var(--navy);
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: var(--navy);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 2rem;
+      height: 64px;
+      box-shadow: 0 2px 16px rgba(0,0,0,0.18);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+    .nav-logo span { color: var(--tan); }
+    .nav-links { display: flex; gap: 2rem; align-items: center; }
+    .nav-links a {
+      color: rgba(255,255,255,0.75);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--tan); }
+    .nav-cta {
+      background: var(--tan);
+      color: var(--navy) !important;
+      padding: 0.5rem 1.25rem;
+      border-radius: 6px;
+      font-weight: 600 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: #d4a96e !important; transform: translateY(-1px); }
+
+    /* ── HERO ── */
+    .hero {
+      background: var(--navy);
+      text-align: center;
+      padding: 80px 1.5rem 90px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse at 60% 0%, rgba(201,169,110,0.12) 0%, transparent 65%);
+      pointer-events: none;
+    }
+    .hero-eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tan);
+      margin-bottom: 1rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: var(--white);
+      line-height: 1.15;
+      margin-bottom: 1.1rem;
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 540px;
+      margin: 0 auto 2rem;
+      line-height: 1.6;
+    }
+
+    /* ── TOGGLE ── */
+    .toggle-wrap {
+      display: flex; align-items: center; justify-content: center;
+      gap: 0.85rem; margin-bottom: 0;
+    }
+    .toggle-label {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: rgba(255,255,255,0.8);
+    }
+    .toggle-label.active { color: var(--white); font-weight: 600; }
+    .badge-save {
+      background: var(--tan);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+    .toggle {
+      position: relative; width: 52px; height: 28px; cursor: pointer;
+    }
+    .toggle input { display: none; }
+    .toggle-track {
+      width: 100%; height: 100%;
+      background: rgba(255,255,255,0.2);
+      border-radius: 14px;
+      transition: background 0.25s;
+    }
+    .toggle input:checked ~ .toggle-track { background: var(--tan); }
+    .toggle-thumb {
+      position: absolute; top: 3px; left: 3px;
+      width: 22px; height: 22px;
+      background: var(--white);
+      border-radius: 50%;
+      transition: transform 0.25s;
+      pointer-events: none;
+    }
+    .toggle input:checked ~ .toggle-thumb { transform: translateX(24px); }
+
+    /* ── CARDS ── */
+    .cards-section {
+      max-width: 1080px;
+      margin: -40px auto 0;
+      padding: 0 1.5rem 80px;
+      position: relative; z-index: 1;
+    }
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.25rem;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 2rem 1.75rem;
+      box-shadow: 0 4px 24px rgba(15,31,61,0.08);
+      border: 2px solid transparent;
+      transition: transform 0.2s, box-shadow 0.2s;
+      position: relative;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(15,31,61,0.13);
+    }
+    .card.featured {
+      border-color: var(--tan);
+      transform: translateY(-8px);
+      box-shadow: 0 12px 48px rgba(15,31,61,0.15);
+    }
+    .card.featured:hover { transform: translateY(-12px); }
+
+    .popular-badge {
+      position: absolute; top: -14px; left: 50%; transform: translateX(-50%);
+      background: var(--tan);
+      color: var(--navy);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 16px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .plan-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      color: var(--navy);
+      margin-bottom: 0.35rem;
+    }
+    .plan-tagline {
+      font-size: 0.85rem;
+      color: var(--gray);
+      margin-bottom: 1.5rem;
+      min-height: 2.2em;
+    }
+
+    .price-block { margin-bottom: 1.5rem; }
+    .price-main {
+      display: flex; align-items: flex-start; gap: 2px;
+    }
+    .price-dollar {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin-top: 6px;
+    }
+    .price-amount {
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1;
+      font-family: 'Playfair Display', serif;
+      transition: all 0.3s;
+    }
+    .price-period {
+      font-size: 0.85rem;
+      color: var(--gray);
+      align-self: flex-end;
+      margin-bottom: 6px;
+      margin-left: 4px;
+    }
+    .price-annual-note {
+      font-size: 0.8rem;
+      color: var(--green);
+      font-weight: 600;
+      margin-top: 0.3rem;
+      min-height: 1.2em;
+      transition: all 0.3s;
+    }
+
+    .cta-btn {
+      display: block;
+      width: 100%;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      border: 2px solid var(--navy);
+      background: transparent;
+      color: var(--navy);
+      transition: all 0.2s;
+      margin-bottom: 1.5rem;
+    }
+    .cta-btn:hover {
+      background: var(--navy);
+      color: var(--white);
+    }
+    .card.featured .cta-btn {
+      background: var(--navy);
+      color: var(--white);
+      border-color: var(--navy);
+    }
+    .card.featured .cta-btn:hover {
+      background: var(--navy-mid);
+      border-color: var(--navy-mid);
+    }
+
+    .divider { border: none; border-top: 1px solid var(--gray-light); margin-bottom: 1.25rem; }
+
+    .features-list { list-style: none; display: flex; flex-direction: column; gap: 0.65rem; }
+    .features-list li {
+      display: flex; align-items: flex-start; gap: 0.6rem;
+      font-size: 0.875rem;
+      color: #374151;
+      line-height: 1.4;
+    }
+    .features-list li .check {
+      flex-shrink: 0;
+      width: 18px; height: 18px;
+      background: #dcfce7;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin-top: 1px;
+    }
+    .features-list li .check svg { width: 10px; height: 10px; }
+    .features-list li.muted { color: var(--gray); }
+    .features-list li.muted .check { background: var(--gray-light); }
+
+    /* ── COMPARISON ── */
+    .compare-section {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 0 1.5rem 80px;
+    }
+    .compare-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    .compare-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--white);
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 4px 20px rgba(15,31,61,0.07);
+    }
+    .compare-table thead th {
+      background: var(--navy);
+      color: var(--white);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .compare-table thead th:first-child { text-align: left; }
+    .compare-table thead th.featured-col { color: var(--tan); }
+    .compare-table tbody tr:nth-child(even) td { background: var(--off-white); }
+    .compare-table td {
+      padding: 0.85rem 1.25rem;
+      font-size: 0.875rem;
+      color: #374151;
+      border-bottom: 1px solid var(--gray-light);
+      text-align: center;
+    }
+    .compare-table td:first-child { text-align: left; font-weight: 500; color: var(--navy); }
+    .compare-table tbody tr:last-child td { border-bottom: none; }
+    .check-yes { color: var(--green); font-size: 1.1rem; }
+    .check-no { color: #d1d5db; font-size: 1rem; }
+
+    /* ── FAQ ── */
+    .faq-section {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 0 1.5rem 80px;
+    }
+    .faq-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--navy);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+    details {
+      background: var(--white);
+      border-radius: 10px;
+      margin-bottom: 0.75rem;
+      border: 1px solid var(--gray-light);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+    details[open] { box-shadow: 0 4px 16px rgba(15,31,61,0.08); }
+    summary {
+      padding: 1.1rem 1.25rem;
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--navy);
+      cursor: pointer;
+      list-style: none;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: '+';
+      font-size: 1.2rem;
+      color: var(--tan);
+      font-weight: 300;
+      transition: transform 0.2s;
+    }
+    details[open] summary::after { transform: rotate(45deg); }
+    .faq-body {
+      padding: 0 1.25rem 1.1rem;
+      font-size: 0.88rem;
+      color: #4b5563;
+      line-height: 1.65;
+    }
+
+    /* ── GUARANTEE ── */
+    .guarantee {
+      background: var(--navy);
+      text-align: center;
+      padding: 64px 1.5rem;
+    }
+    .guarantee h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.75rem;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+    .guarantee p {
+      color: rgba(255,255,255,0.72);
+      max-width: 520px;
+      margin: 0 auto 2rem;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+    .guarantee-cta {
+      display: inline-block;
+      background: var(--tan);
+      color: var(--navy);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 700;
+      font-size: 1rem;
+      padding: 0.9rem 2.25rem;
+      border-radius: 8px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+    }
+    .guarantee-cta:hover { background: #d4a96e; transform: translateY(-2px); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #090f1e;
+      text-align: center;
+      padding: 2rem 1.5rem;
+      color: rgba(255,255,255,0.4);
+      font-size: 0.8rem;
+    }
+    footer a { color: rgba(255,255,255,0.55); text-decoration: none; margin: 0 0.5rem; }
+    footer a:hover { color: var(--tan); }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .cards-grid { grid-template-columns: 1fr; max-width: 420px; margin: 0 auto; }
+      .card.featured { transform: none; }
+      .card.featured:hover { transform: translateY(-4px); }
+    }
+    @media (max-width: 600px) {
+      nav { padding: 0 1rem; }
+      .nav-links { display: none; }
+      .compare-table { font-size: 0.78rem; }
+      .compare-table td, .compare-table thead th { padding: 0.65rem 0.75rem; }
+    }
+      /* footer: wrap links on phones */
+    footer div, footer p { display: flex; flex-wrap: wrap; justify-content: center; row-gap: 0.4rem; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="https://keystoneapps.co">Keystone<span>Apps</span></a>
+  <div class="nav-links">
+    <a href="https://getjoblock.com">JobLock</a>
+    <a href="#compare">Compare</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://getjoblock.com/signup" class="nav-cta">Start Free Trial</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <span class="hero-eyebrow">Simple, honest pricing</span>
+  <h1>One saved no-show pays for<br>a full year of JobLock.</h1>
+  <p>No setup fees. No contracts. Cancel anytime. Start free for 14 days — no credit card required.</p>
+
+  <div class="toggle-wrap">
+    <span class="toggle-label active" id="lbl-monthly">Monthly</span>
+    <label class="toggle">
+      <input type="checkbox" id="billing-toggle" onchange="switchBilling(this)" />
+      <div class="toggle-track"></div>
+      <div class="toggle-thumb"></div>
+    </label>
+    <span class="toggle-label" id="lbl-annual">Annual <span class="badge-save">Save 2 months</span></span>
+  </div>
+</section>
+
+<!-- PRICING CARDS -->
+<section class="cards-section">
+  <div class="cards-grid">
+
+    <!-- SOLO -->
+    <div class="card">
+      <p class="plan-name">Solo</p>
+      <p class="plan-tagline">Owner-operator, no techs.</p>
+      <div class="price-block">
+        <div class="price-main">
+          <span class="price-dollar">$</span>
+          <span class="price-amount" id="price-solo">39</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <p class="price-annual-note" id="note-solo">&nbsp;</p>
+      </div>
+      <a href="https://getjoblock.com/signup?plan=solo" class="cta-btn">Start Free Trial</a>
+      <hr class="divider" />
+      <ul class="features-list">
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1 user (owner)</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>200 SMS / month</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Automated appointment reminders</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Missed call auto-text</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Job scheduling &amp; calendar</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Estimates &amp; invoices</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Stripe payment links</li>
+        <li class="muted"><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M2 8l6-6M2 2l6 6" stroke="#9ca3af" stroke-width="1.5" stroke-linecap="round"/></svg></span>Team / technician management</li>
+      </ul>
+    </div>
+
+    <!-- CREW (featured) -->
+    <div class="card featured">
+      <div class="popular-badge">Most Popular</div>
+      <p class="plan-name">Crew</p>
+      <p class="plan-tagline">Growing team, up to 5 people.</p>
+      <div class="price-block">
+        <div class="price-main">
+          <span class="price-dollar">$</span>
+          <span class="price-amount" id="price-crew">79</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <p class="price-annual-note" id="note-crew">&nbsp;</p>
+      </div>
+      <a href="https://getjoblock.com/signup?plan=crew" class="cta-btn">Start Free Trial</a>
+      <hr class="divider" />
+      <ul class="features-list">
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Up to 5 users</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>500 SMS / month</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Everything in Solo</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Technician scheduling &amp; dispatch</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tech "On My Way" SMS to customers</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>AI-powered estimate follow-up</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>CSV customer import</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>GC portal access</li>
+      </ul>
+    </div>
+
+    <!-- BUSINESS -->
+    <div class="card">
+      <p class="plan-name">Business</p>
+      <p class="plan-tagline">Full team, up to 10 people.</p>
+      <div class="price-block">
+        <div class="price-main">
+          <span class="price-dollar">$</span>
+          <span class="price-amount" id="price-biz">149</span>
+          <span class="price-period">/mo</span>
+        </div>
+        <p class="price-annual-note" id="note-biz">&nbsp;</p>
+      </div>
+      <a href="https://getjoblock.com/signup?plan=business" class="cta-btn">Start Free Trial</a>
+      <hr class="divider" />
+      <ul class="features-list">
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Up to 10 users</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>1,000 SMS / month</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Everything in Crew</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Priority support</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Customer &amp; investor portal</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Advanced reporting</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Dedicated onboarding call</li>
+        <li><span class="check"><svg viewBox="0 0 10 10" fill="none"><path d="M1.5 5l2.5 2.5 4.5-4.5" stroke="#16a34a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>White-labeled customer documents</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- COMPARE TABLE -->
+<section class="compare-section" id="compare">
+  <h2>Compare Plans</h2>
+  <table class="compare-table">
+    <thead>
+      <tr>
+        <th>Feature</th>
+        <th>Solo</th>
+        <th class="featured-col">Crew</th>
+        <th>Business</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>Users</td><td>1</td><td>Up to 5</td><td>Up to 10</td></tr>
+      <tr><td>SMS per month</td><td>200</td><td>500</td><td>1,000</td></tr>
+      <tr><td>Appointment reminders</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Missed call auto-text</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Scheduling &amp; calendar</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Estimates &amp; invoices</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Stripe payment links</td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Technician dispatch</td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>AI estimate follow-up</td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>CSV customer import</td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>GC portal</td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Customer &amp; investor portal</td><td><span class="check-no">–</span></td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Priority support</td><td><span class="check-no">–</span></td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td></tr>
+      <tr><td>Onboarding call</td><td><span class="check-no">–</span></td><td><span class="check-no">–</span></td><td><span class="check-yes">✓</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <h2>Frequently Asked Questions</h2>
+
+  <details>
+    <summary>Do I need a credit card to start?</summary>
+    <div class="faq-body">No. Your 14-day free trial starts with just your email. No credit card required until you decide to keep going.</div>
+  </details>
+
+  <details>
+    <summary>What happens after the trial ends?</summary>
+    <div class="faq-body">You'll be prompted to choose a plan. If you don't subscribe, your account is paused — your data stays safe for 30 days so you can pick up where you left off.</div>
+  </details>
+
+  <details>
+    <summary>Can I switch plans?</summary>
+    <div class="faq-body">Yes, upgrade or downgrade anytime from your account settings. Changes take effect immediately — no waiting for the next billing cycle.</div>
+  </details>
+
+  <details>
+    <summary>What counts as an SMS?</summary>
+    <div class="faq-body">Each message sent or received through JobLock counts as one SMS. This includes appointment reminders, confirmations, missed call auto-texts, and manual messages you send from the app. Incoming STOP and HELP replies don't count against your limit.</div>
+  </details>
+
+  <details>
+    <summary>What if I go over my SMS limit?</summary>
+    <div class="faq-body">Additional SMS messages are billed at $0.02 each. You'll see your current usage in Settings → SMS Usage at any time. We'll notify you when you hit 80% of your limit.</div>
+  </details>
+
+  <details>
+    <summary>Is there a long-term contract?</summary>
+    <div class="faq-body">Never. JobLock is month-to-month. Cancel anytime from your account settings — no phone calls, no hoops. If you pay annually and cancel early, we'll prorate any unused months.</div>
+  </details>
+
+  <details>
+    <summary>How does the phone number work?</summary>
+    <div class="faq-body">JobLock gives your business a dedicated phone number through Twilio. Calls to that number ring through to you. When you miss a call, JobLock texts the customer back automatically. If you cancel, we hold the number for 30 days in case you come back.</div>
+  </details>
+</section>
+
+<!-- GUARANTEE -->
+<section class="guarantee">
+  <h2>14-Day Free Trial. No Risk.</h2>
+  <p>Try every feature free for 14 days. Most contractors save their first appointment within the first week — that alone covers months of JobLock.</p>
+  <a href="https://getjoblock.com/signup" class="guarantee-cta">Start Your Free Trial →</a>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>
+    &copy; 2026 Keystone Apps LLC &nbsp;·&nbsp; JobLock is a product of Keystone Apps LLC. &nbsp;·&nbsp;
+    <a href="https://keystoneapps.co/privacy-policy">Privacy Policy</a>
+    <a href="https://keystoneapps.co/terms">Terms of Service</a>
+    <a href="https://keystoneapps.co/texts">Appointment texts</a>
+    <a href="mailto:support@keystoneapps.co">support@keystoneapps.co</a>
+  </p>
+</footer>
+
+<script>
+  const plans = {
+    solo:     { monthly: 39,  annual: 32.50, annualTotal: 390  },
+    crew:     { monthly: 79,  annual: 65.83, annualTotal: 790  },
+    business: { monthly: 149, annual: 124.17, annualTotal: 1490 },
+  };
+
+  function switchBilling(toggle) {
+    const isAnnual = toggle.checked;
+
+    document.getElementById('lbl-monthly').classList.toggle('active', !isAnnual);
+    document.getElementById('lbl-annual').classList.toggle('active', isAnnual);
+
+    const setPrice = (id, noteId, key) => {
+      const el = document.getElementById(id);
+      const note = document.getElementById(noteId);
+      if (isAnnual) {
+        el.textContent = plans[key].annual.toFixed(2);
+        note.textContent = `$${plans[key].annualTotal}/yr — 2 months free`;
+      } else {
+        el.textContent = plans[key].monthly;
+        note.textContent = '\u00a0';
+      }
+    };
+
+    setPrice('price-solo', 'note-solo', 'solo');
+    setPrice('price-crew', 'note-crew', 'crew');
+    setPrice('price-biz',  'note-biz',  'business');
+  }
+</script>
+
+</body>
+</html>

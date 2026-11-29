@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Get Early Access — JobLock by Keystone Apps</title>
+  <meta name="description" content="Request early access to JobLock — automated SMS communication for trade contractors." />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy: #1B2A4A;
+      --navy-light: #243559;
+      --tan: #C9A96E;
+      --tan-light: #E8D5B0;
+      --cream: #FAF6EF;
+      --cream-dark: #F0E9DA;
+      --charcoal: #2E2E2E;
+      --muted: #6B7280;
+      --white: #FFFFFF;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--charcoal);
+      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 48px;
+      background: rgba(250, 246, 239, 0.93);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid rgba(201, 169, 110, 0.2);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+    }
+
+    .logo-wordmark {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: -0.02em;
+    }
+
+    .logo-wordmark span { color: var(--tan); }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--navy); }
+
+    /* ── MAIN ── */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 64px 24px 80px;
+      background: radial-gradient(ellipse 60% 50% at 80% 30%, rgba(201,169,110,0.1) 0%, transparent 70%);
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      animation: fadeUp 0.7s ease both;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── EYEBROW ── */
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(201,169,110,0.15);
+      border: 1px solid rgba(201,169,110,0.4);
+      color: #8B6914;
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 5px 13px;
+      border-radius: 100px;
+      margin-bottom: 20px;
+    }
+
+    .eyebrow-dot {
+      width: 6px; height: 6px;
+      background: var(--tan);
+      border-radius: 50%;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.35; }
+    }
+
+    /* ── HEADING ── */
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--navy);
+      margin-bottom: 12px;
+      letter-spacing: -0.02em;
+    }
+
+    h1 em { font-style: normal; color: var(--tan); }
+
+    .subhead {
+      font-size: 0.97rem;
+      color: #4A5568;
+      line-height: 1.65;
+      margin-bottom: 32px;
+    }
+
+    /* ── FORM CARD ── */
+    .form-card {
+      background: var(--white);
+      border: 1px solid rgba(201,169,110,0.2);
+      border-radius: 14px;
+      padding: 2rem;
+      box-shadow: 0 4px 24px rgba(27,42,74,0.06);
+    }
+
+    .field { margin-bottom: 1rem; }
+
+    label {
+      display: block;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: var(--charcoal);
+      margin-bottom: 0.35rem;
+    }
+
+    label .optional {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.78rem;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    select {
+      width: 100%;
+      background: var(--white);
+      border: 1.5px solid rgba(201,169,110,0.35);
+      border-radius: 8px;
+      padding: 10px 14px;
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.93rem;
+      color: var(--charcoal);
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+
+    input::placeholder { color: #9CA3AF; }
+    input:focus, select:focus { border-color: var(--navy); }
+
+    select {
+      cursor: pointer;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%236B7280' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-color: var(--white);
+      padding-right: 2.5rem;
+    }
+
+    .phone-row {
+      display: grid;
+      grid-template-columns: 90px 1fr;
+      gap: 8px;
+    }
+
+    /* ── CONSENT BOX ── */
+    .consent-block {
+      margin-top: 1.375rem;
+      padding: 1rem 1.125rem;
+      background: rgba(201,169,110,0.06);
+      border: 1px solid rgba(201,169,110,0.3);
+      border-radius: 10px;
+    }
+
+    .consent-check {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      cursor: pointer;
+    }
+
+    .consent-check input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      min-width: 17px;
+      margin-top: 2px;
+      accent-color: var(--navy);
+      cursor: pointer;
+    }
+
+    .consent-text {
+      font-size: 0.8125rem;
+      color: #4A5568;
+      line-height: 1.6;
+    }
+
+    .consent-text a {
+      color: var(--navy);
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      text-decoration-color: var(--tan);
+    }
+
+    .consent-text a:hover { color: var(--tan); }
+
+    .consent-optional {
+      margin-top: 0.625rem;
+      font-size: 0.75rem;
+      color: var(--muted);
+      padding-left: calc(17px + 0.75rem);
+      font-style: italic;
+    }
+
+    /* ── SUBMIT ── */
+    .btn {
+      display: block;
+      width: 100%;
+      margin-top: 1.375rem;
+      padding: 12px 24px;
+      background: var(--navy);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-size: 0.93rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 16px rgba(27,42,74,0.2);
+      letter-spacing: 0.01em;
+    }
+
+    .btn:hover { background: var(--navy-light); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(27,42,74,0.25); }
+    .btn:active { transform: scale(0.99); }
+
+    .form-note {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      margin-top: 0.75rem;
+    }
+
+    /* ── THANK YOU ── */
+    .thank-you {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+    }
+
+    .check-icon {
+      width: 48px; height: 48px;
+      background: rgba(34,197,94,0.1);
+      border: 1px solid rgba(34,197,94,0.3);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.25rem;
+      font-size: 1.2rem;
+      color: #15803d;
+    }
+
+    .thank-you h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .thank-you p { font-size: 0.88rem; color: #4A5568; line-height: 1.65; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.55);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .footer-logo { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .footer-wordmark { font-family: 'Playfair Display', serif; font-size: 0.95rem; color: rgba(255,255,255,0.8); }
+    .footer-copy { font-size: 0.8rem; }
+    .footer-links { display: flex; gap: 22px; }
+    .footer-links a { color: rgba(255,255,255,0.5); font-size: 0.8rem; text-decoration: none; transition: color 0.2s; }
+    .footer-links a:hover { color: var(--tan); }
+
+    @media (max-width: 600px) {
+      nav { padding: 14px 20px; }
+      .nav-links { gap: 1rem; }
+      main { padding: 40px 16px 64px; }
+      .form-card { padding: 1.5rem; }
+      footer { padding: 24px 20px; flex-direction: column; align-items: flex-start; }
+    }
+      /* footer: wrap links on phones */
+    .footer-links { flex-wrap: wrap; row-gap: 10px; }
+    @media (max-width: 600px) { footer { padding: 24px 16px; flex-direction: column; align-items: flex-start; } }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="https://keystoneapps.co" class="logo">
+      <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L33 13V23L18 33L3 23V13L18 3Z" fill="#1B2A4A" stroke="#1B2A4A" stroke-width="0"/>
+        <path d="M18 3L33 13V23L18 33L3 23V13L18 3Z" fill="none" stroke="#C9A96E" stroke-width="1.5"/>
+        <path d="M11 24V18C11 14.134 14.134 11 18 11C21.866 11 25 14.134 25 18V24" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect x="15" y="10" width="6" height="4" rx="1" fill="#C9A96E"/>
+      </svg>
+      <span class="logo-wordmark">Keystone<span> Apps</span></span>
+    </a>
+    <div class="nav-links">
+      <a href="https://getjoblock.com">JobLock</a>
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms</a>
+    </div>
+  </nav>
+
+  <main>
+    <div class="container">
+
+      <div class="eyebrow">
+        <span class="eyebrow-dot"></span>
+        Early Access
+      </div>
+
+      <h1>Get early access<br/>to <em>JobLock</em></h1>
+      <p class="subhead">Automated SMS reminders that reduce no-shows for HVAC, plumbing, and electrical contractors. Join the waitlist and we'll reach out when your spot is ready.</p>
+
+      <div class="form-card">
+
+        <div id="form-state">
+          <div class="field">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" autocomplete="name" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@yourbusiness.com" autocomplete="email" />
+          </div>
+
+          <div class="field">
+            <label for="trade">Trade</label>
+            <select id="trade" name="trade">
+              <option value="" disabled selected>Select your trade</option>
+              <option>HVAC</option>
+              <option>Plumbing</option>
+              <option>Electrical</option>
+              <option>General Contracting</option>
+              <option>Other</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="phone">Mobile phone <span class="optional">(optional)</span></label>
+            <div class="phone-row">
+              <select id="country-code" name="country_code" aria-label="Country code">
+                <option value="+1">+1 (US)</option>
+                <option value="+1-CA">+1 (CA)</option>
+              </select>
+              <input type="tel" id="phone" name="phone" placeholder="(555) 000-0000" autocomplete="tel" />
+            </div>
+          </div>
+
+          <div class="consent-block">
+            <label class="consent-check">
+              <input type="checkbox" id="sms-consent" name="sms_consent" />
+              <span class="consent-text">
+                I consent to receive automated text messages from <strong>JobLock (Keystone Apps LLC)</strong> about my account, appointment reminders, and service updates. Message frequency varies. Message &amp; data rates may apply. Reply <strong>STOP</strong> to opt out at any time, or <strong>HELP</strong> for assistance. See our <a href="/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>.
+              </span>
+            </label>
+            <p class="consent-optional">Providing your phone number and checking this box is optional. You can still request access without it.</p>
+          </div>
+
+          <button class="btn" type="button" onclick="handleSubmit()">Request Early Access →</button>
+          <p class="form-note">No spam. No credit card. Unsubscribe anytime.</p>
+        </div>
+
+        <div class="thank-you" id="thank-you-state">
+          <div class="check-icon">✓</div>
+          <h2>You're on the list.</h2>
+          <p>Thanks for your interest in JobLock. We'll be in touch at the email you provided when your spot opens up.</p>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <a href="/" class="footer-logo">
+      <svg width="20" height="20" viewBox="0 0 36 36" fill="none">
+        <path d="M18 3L33 13V23L18 33L3 23V13L18 3Z" fill="none" stroke="#C9A96E" stroke-width="1.5"/>
+        <path d="M11 24V18C11 14.134 14.134 11 18 11C21.866 11 25 14.134 25 18V24" stroke="#C9A96E" stroke-width="2" stroke-linecap="round" fill="none"/>
+        <rect x="15" y="10" width="6" height="4" rx="1" fill="#C9A96E"/>
+      </svg>
+      <span class="footer-wordmark">Keystone Apps</span>
+    </a>
+    <span class="footer-copy">© 2026 Keystone Apps LLC · JobLock is a product of Keystone Apps LLC.</span>
+    <div class="footer-links">
+      <a href="/privacy-policy">Privacy Policy</a>
+      <a href="/terms">Terms of Service</a>
+      <a href="/texts">Appointment texts</a>
+      <a href="mailto:support@keystoneapps.co">support@keystoneapps.co</a>
+    </div>
+  </footer>
+
+  <script>
+    function handleSubmit() {
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      if (!name) { alert('Please enter your name.'); return; }
+      if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { alert('Please enter a valid email address.'); return; }
+      document.getElementById('form-state').style.display = 'none';
+      document.getElementById('thank-you-state').style.display = 'block';
+    }
+  </script>
+
+</body>
+</html>
